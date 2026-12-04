@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechIntel — Research workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" onclick="showSection('dashboard'); return false;">
+      <span class="brand-mark">T</span><span>techintel<span class="brand-dot">.</span></span>
+    </a>
+    <div class="workspace-label">WORKSPACE</div>
+    <div class="workspace-switch"><span class="workspace-avatar">R</span><span><b>Research space</b><small>Personal workspace</small></span><span class="chevron">⌄</span></div>
+    <div class="nav-label">LIBRARY</div>
+    <nav>
+      <button class="nav-item active" data-section="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+      <button class="nav-item" data-section="documents"><span class="nav-icon">▤</span>Documents</button>
+    </nav>
+    <div class="nav-label tools-label">RESEARCH TOOLS</div>
+    <nav>
+      <button class="nav-item" data-section="chat"><span class="nav-icon">✳</span>Research Assistant</button>
+      <button class="nav-item" data-section="comparison"><span class="nav-icon">⇄</span>Compare Documents</button>
+      <button class="nav-item" data-section="graph"><span class="nav-icon">⌘</span>Knowledge Graph</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item settings-item" type="button"><span class="nav-icon">⚙</span>Settings</button>
+      <div class="profile">
+        <div class="profile-avatar">KB</div>
+        <div><b>Researcher</b><small>Personal account</small></div>
+        <span class="profile-menu">···</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><b id="page-title">Dashboard</b></div>
+      <div class="top-actions"><span class="system-indicator"><i></i> All systems operational</span><button class="icon-button" aria-label="Notifications">♧</button><div class="top-avatar">KB</div></div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="welcome-row">
+        <div><div class="eyebrow">YOUR RESEARCH WORKSPACE</div><h1>Good afternoon.</h1><p class="subheading">A clear view of the research you're working through.</p></div>
+        <button class="primary-button" onclick="showSection('documents')"><span>＋</span> Upload document</button>
+      </div>
+      <div class="overview-strip">
+        <div class="overview-stat"><span class="stat-icon">▤</span><div><strong id="document-count">0</strong><small>Documents in library</small></div></div>
+        <div class="stat-divider"></div>
+        <div class="overview-stat"><span class="stat-icon soft-icon">⌁</span><div><strong>Research tools</strong><small>Search, compare and connect ideas</small></div></div>
+        <div class="stat-divider"></div>
+        <div class="overview-stat"><span class="status-dot"></span><div><strong>Workspace ready</strong><small>Ready for your next question</small></div></div>
+      </div>
+      <div class="section-heading"><div><h2>Recently accessed papers</h2><p>Your document library, all in one place.</p></div><button class="text-button" onclick="showSection('documents')">View all documents <span>→</span></button></div>
+      <div class="surface table-surface">
+        <div class="table-head"><span>DOCUMENT</span><span>TYPE</span><span>PAGES</span><span>ADDED</span><span></span></div>
+        <div id="dashboard-document-list" class="dashboard-document-list"><div class="empty-inline">Your recently accessed papers will appear here.</div></div>
+      </div>
+      
+    </section>
+
+    <section id="documents" class="page">
+      <div class="page-intro"><div><div class="eyebrow">YOUR LIBRARY</div><h1>Documents</h1><p class="subheading">A home for the papers and technical material you're exploring.</p></div><label class="primary-button upload-button" for="pdf-file">＋ Upload PDF</label></div>
+      <input type="file" id="pdf-file" accept=".pdf" hidden>
+      <p id="upload-status" class="inline-status" aria-live="polite"></p>
+      <div class="library-toolbar"><div><h2>All documents</h2><p id="library-count">Your uploaded research papers</p></div><div class="search-field"><span>⌕</span><input id="document-search" type="search" placeholder="Search documents..." oninput="filterDocuments()"></div></div>
+      <div class="surface table-surface">
+        <div class="table-head library-table-head"><span>DOCUMENT NAME</span><span>FORMAT</span><span>PAGES</span><span>DOCUMENT ID</span><span></span></div>
+        <div id="document-list"><div class="empty-inline">Loading documents...</div></div>
+      </div>
+    </section>
+
+    <section id="chat" class="page research-page">
+      <div class="page-intro"><div><div class="eyebrow">RESEARCH WORKSPACE</div><h1>Research Assistant</h1><p class="subheading">Ask questions across your uploaded documents.</p></div><span class="context-pill"><i></i> Library context</span></div>
+      <div class="research-layout">
+    <div class="research-main">
+
+
+        <div id="chat-results" class="answer-area" aria-live="polite"></div>
+
+        <div class="question-composer">
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask something about your research..."
+                onkeydown="if(event.key==='Enter') askQuestion()"
+            >
+            <button class="send-button" onclick="askQuestion()" aria-label="Ask question">↑</button>
+            <small>Answers are generated from the documents in your library.</small>
+        </div>
+    </div>
+</div>
+    </section>
+
+    <section id="comparison" class="page">
+      <div class="page-intro"><div><div class="eyebrow">SIDE-BY-SIDE REVIEW</div><h1>Compare documents</h1><p class="subheading">Understand how two papers approach the same problem.</p></div></div>
+      <div class="surface compare-selectors"><div class="select-block"><label for="document-a">FIRST DOCUMENT</label><select id="document-a"><option value="">Select a document</option></select></div><div class="compare-symbol">↔</div><div class="select-block"><label for="document-b">SECOND DOCUMENT</label><select id="document-b"><option value="">Select a document</option></select></div><button class="primary-button compare-button" onclick="compareDocuments()">Compare papers <span>→</span></button></div>
+      <div id="comparison-result" class="comparison-output" aria-live="polite"><div class="comparison-empty"><span class="compare-empty-icon">⇄</span><h3>Your comparison will appear here</h3><p>Select two documents above to review their similarities and differences.</p></div></div>
+    </section>
+
+    <section id="graph" class="page">
+      <div class="page-intro"><div><div class="eyebrow">CONCEPT EXPLORER</div><h1>Knowledge graph</h1><p class="subheading">Explore concepts and relationships extracted from your research.</p></div>
+ <div class="graph-actions">
+    <input
+        type="text"
+        id="graph-search"
+        class="graph-search"
+        placeholder="Search concepts..."
+        oninput="searchGraph()"
+    >
+
+    <button class="secondary-button" onclick="resetGraphHighlight()">
+        Reset view
+    </button>
+
+    <button class="primary-button" onclick="loadGraph()">
+        Generate graph <span>↗</span>
+    </button>
+</div>   </div>
+      <div class="graph-toolbar"><span><i class="legend-node"></i> Concepts <span class="legend-line"></span> Relationships</span><span id="graph-status">Your graph will appear once generated.</span></div>
+      <div class="surface graph-surface"><div id="knowledge-graph"><div class="graph-empty"><span>⌘</span><b>Your research, connected.</b><p>Generate a graph to explore the concepts found across your documents.</p></div></div></div>
+      <div id="graph-details" class="surface graph-details">
+    <div class="graph-details-empty">
+        Select a concept to inspect its relationships and sources.
+    </div>
+</div>
+    </section>
+  </main>
+  
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

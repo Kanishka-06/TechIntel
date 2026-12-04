@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# Uploaded documents and runtime data
+uploads/
+backend/uploads/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Build and cache files
+dist/
+.hf_cache/
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

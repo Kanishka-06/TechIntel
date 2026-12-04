@@ -1,0 +1,824 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#292a35;--muted:#858493;--line:#ecebf2;--lavender:#f5f3fc;--lavender-2:#eeebfa;--blue:#4569c8;--blue-dark:#3557b4;--paper:#fff;--canvas:#fbfaff}
+body{font-family:"DM Sans",sans-serif;background:var(--canvas);color:var(--ink);min-height:100vh;font-size:13px;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}button{cursor:pointer}
+.sidebar{position:fixed;inset:0 auto 0 0;width:226px;background:#f5f3fc;border-right:1px solid #ebe8f5;padding:25px 15px 14px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#282938;font:800 17px "Manrope",sans-serif;letter-spacing:-.7px;padding:0 8px 28px}
+.brand-mark{height:27px;width:27px;border-radius:8px;background:#4869c8;color:white;display:grid;place-items:center;font:800 15px "Manrope";box-shadow:0 2px 5px #405fbd35}
+.brand-dot{color:#5575d1}
+.workspace-label,.nav-label,.aside-heading,.note-kicker,.eyebrow{font-size:9px;letter-spacing:1.05px;font-weight:700;color:#9693a5}
+.workspace-label{padding:0 9px 9px}
+.workspace-switch{display:flex;align-items:center;gap:9px;padding:9px 8px;margin-bottom:27px;border:1px solid #e9e6f1;background:#fff;border-radius:7px}
+.workspace-avatar{width:25px;height:25px;border-radius:6px;background:#e9e7f8;color:#5a5a9a;display:grid;place-items:center;font-weight:700}
+.workspace-switch b,.workspace-switch small,.profile b,.profile small{display:block}
+.workspace-switch b,.profile b{font-size:11px;font-weight:600}
+.workspace-switch small,.profile small{font-size:9px;color:#9693a2;margin-top:2px}
+.chevron{margin-left:auto;color:#9995a6}
+.nav-label{padding:0 10px 8px}
+.tools-label{margin-top:25px}
+.sidebar nav{display:grid;gap:3px}
+.nav-item{width:100%;height:35px;display:flex;align-items:center;gap:11px;border:0;background:transparent;border-radius:6px;padding:0 10px;color:#6f6d7d;text-align:left;font-size:11px;transition:background .15s,color .15s}
+.nav-item:hover{background:#eeebf7;color:#3c4d8a}
+.nav-item.active{background:#e9e7f7;color:#3e5fb8;font-weight:600}
+.nav-icon{width:15px;text-align:center;font-size:15px;color:#85839a}
+.nav-item.active .nav-icon{color:#4b69bf}
+.sidebar-bottom{margin-top:auto}
+.settings-item{margin-bottom:13px}
+.profile{border-top:1px solid #e7e4ef;padding:14px 5px 3px;display:flex;align-items:center;gap:9px}
+.profile-avatar,.top-avatar{width:27px;height:27px;border-radius:50%;background:#496ac5;color:white;display:grid;place-items:center;font-size:9px;font-weight:700}
+.profile-menu{margin-left:auto;color:#888}
+.main-content{margin-left:226px;min-height:100vh;padding:0 42px 55px;max-width:calc(100% - 226px)}
+.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;margin-bottom:37px}
+.breadcrumbs{font-size:11px;color:#9a98a5;display:flex;gap:9px;align-items:center}
+.breadcrumbs b{color:#444451;font-weight:600}.crumb-slash{color:#c5c2cf}
+.top-actions{display:flex;align-items:center;gap:18px}.system-indicator{font-size:10px;color:#8b8997}.system-indicator i,.context-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#68b58c;margin-right:6px}
+.icon-button{border:0;background:transparent;color:#898797;font-size:17px}.top-avatar{width:25px;height:25px}
+.page{display:none;max-width:1180px;margin:0 auto}.page.active{display:block}
+.welcome-row,.page-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+.eyebrow{margin-bottom:9px;color:#7776a0}
+h1{font:700 25px "Manrope",sans-serif;letter-spacing:-.9px;color:#282936}
+.subheading{font-size:12px;color:#8c8998;margin-top:7px}
+.primary-button,.secondary-button{height:35px;padding:0 14px;border-radius:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;transition:.15s}
+.primary-button:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.primary-button span{font-size:15px;font-weight:400}
+.secondary-button{background:#fff;color:#5b65a2;border-color:#e2e0ef}
+.overview-strip{background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;padding:16px 20px;margin-bottom:34px;min-height:78px}
+.overview-stat{display:flex;align-items:center;gap:12px;flex:1}.stat-icon{height:32px;width:32px;border-radius:7px;background:#eef1fc;color:#5771c2;display:grid;place-items:center;font-size:17px}.soft-icon{background:#f1effa;color:#8881b4}
+.overview-stat strong{font:700 14px "Manrope";display:block}.overview-stat small{display:block;color:#9996a4;font-size:10px;margin-top:3px}.stat-divider{width:1px;height:35px;background:var(--line);margin:0 24px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#70b78e;margin:0 12px}
+.section-heading,.library-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+h2{font:700 15px "Manrope";letter-spacing:-.25px}.section-heading p,.library-toolbar p{font-size:10px;color:#9996a4;margin-top:4px}
+.text-button{border:0;background:none;color:#536bb5;font-size:10px;font-weight:600}.text-button span{font-size:14px;margin-left:4px}
+.surface{background:#fff;border:1px solid var(--line);border-radius:8px}
+.table-surface{overflow:hidden}
+.table-head{height:37px;background:#fcfbfe;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(220px,1fr) 100px 80px 100px 30px;align-items:center;padding:0 17px;gap:12px;color:#9b98a7;font-size:8px;letter-spacing:.7px;font-weight:700}
+.document-item{min-height:58px;border-bottom:1px solid #f0eff4;display:grid;grid-template-columns:minmax(220px,1fr) 100px 80px 100px 30px;align-items:center;padding:9px 17px;gap:12px}
+.document-item:last-child{border-bottom:0}
+.doc-name{display:flex;align-items:center;gap:10px;min-width:0}.pdf-icon{width:27px;height:30px;border:1px solid #f0dede;background:#fff8f8;color:#c36e70;border-radius:4px;display:grid;place-items:center;font-size:8px;font-weight:700;flex-shrink:0}
+.doc-name strong{display:block;font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.doc-name small{display:block;color:#a09daa;font-size:9px;margin-top:3px}
+.file-type{font-size:9px;color:#898696;background:#f6f5f9;border-radius:3px;padding:4px 6px;width:max-content}.doc-meta{font-size:10px;color:#777584}.doc-id{font-size:9px;color:#a09daa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.doc-open{border:0;background:none;color:#9a98a6;font-size:16px}
+.empty-inline{padding:28px;text-align:center;color:#9a98a6;font-size:11px}
+.dashboard-lower{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:17px}
+.activity-panel,.note-panel{padding:18px 19px}.panel-heading{margin-bottom:9px}.panel-heading p{font-size:10px;color:#9996a4;margin-top:4px}
+.tool-row{width:100%;display:flex;align-items:center;gap:11px;padding:11px 0;border:0;border-top:1px solid #f0eff4;background:none;text-align:left}.tool-symbol{height:29px;width:29px;border-radius:7px;background:#f0effa;color:#6b6da9;display:grid;place-items:center;font-size:15px}.tool-row b{font-size:10px;font-weight:600;display:block}.tool-row small{display:block;font-size:9px;color:#9996a4;margin-top:3px}.row-arrow{margin-left:auto;color:#9693a4}
+.note-panel{position:relative;overflow:hidden;background:#f2f0fb;border-color:#eeebf6}.note-kicker{color:#7c79a3}.note-panel h3{font:700 16px "Manrope";max-width:210px;margin-top:13px;line-height:1.4}.note-panel p{font-size:10px;color:#858296;line-height:1.7;max-width:245px;margin:8px 0 13px}.note-decoration{position:absolute;right:16px;bottom:-28px;font:800 100px "Manrope";color:#e9e6f6;pointer-events:none}
+.page-intro{align-items:center;margin-bottom:25px}
+.upload-button{cursor:pointer}.upload-inline{display:flex;align-items:center;gap:13px;padding:14px 17px;margin-bottom:25px}.upload-symbol{width:32px;height:32px;border-radius:7px;background:#f0effb;color:#6574b5;display:grid;place-items:center;font-size:19px}.upload-inline b{font-size:11px;font-weight:600}.upload-inline p{font-size:10px;color:#9996a4;margin-top:4px}.upload-inline .secondary-button{margin-left:auto;cursor:pointer}.upload-inline input{display:none}
+.inline-status{font-size:10px;color:#6c9b7d;min-height:14px;margin:-17px 0 13px 48px}
+.library-toolbar{margin-bottom:12px}.search-field{width:235px;height:33px;border:1px solid #e8e6ee;border-radius:5px;display:flex;align-items:center;padding:0 10px;gap:7px;color:#9996a4}.search-field input{border:0;outline:0;width:100%;font-size:10px;background:transparent;color:var(--ink)}
+.library-table-head{grid-template-columns:minmax(220px,1fr) 75px 70px minmax(100px,180px) 20px}
+#document-list .document-item{grid-template-columns:minmax(220px,1fr) 75px 70px minmax(100px,180px) 20px}
+.context-pill{background:#f0effa;color:#7472a0;padding:7px 10px;border-radius:20px;font-size:9px}
+.research-layout{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:19px;align-items:start}
+.research-main {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.research-welcome{text-align:center;padding:46px 20px 32px}.assistant-mark{margin:0 auto 13px;width:34px;height:34px;border-radius:10px;background:#efeffb;color:#596bb7;display:grid;place-items:center;font-size:19px}.research-welcome h2{font-size:17px}.research-welcome p{font-size:11px;color:#9693a2;margin-top:8px}
+.answer-area {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.75;
+    font-size: 12px;
+}.answer-area h3{font:700 13px "Manrope";margin:17px 0 8px}.answer-area>p{color:#555362;white-space:pre-wrap}.answer-area .document-item{display:block;border:1px solid #eceaf3;border-radius:6px;padding:12px;margin:9px 0;background:#fdfcff}.answer-area .document-item strong{font-size:10px}.answer-area .document-item p{font-size:10px;color:#777584;line-height:1.6;overflow-wrap:anywhere}
+.question-composer {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    margin: 28px auto 20px;
+    padding: 15px 16px;
+    border: 1px solid #e5e2ef;
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 4px 18px #3f3c6510;
+}.question-composer input {
+    width: calc(100% - 48px);
+    border: 0;
+    outline: 0;
+    padding: 10px 8px;
+    font-size: 13px;
+}.send-button {
+    height: 34px;
+    width: 34px;
+    border: 0;
+    border-radius: 6px;
+    background: #4d69c0;
+    color: #fff;
+    font-size: 19px;
+    float: right;
+}
+
+.question-composer small {
+    display: block;
+    color: #aaa7b3;
+    font-size: 9px;
+    padding: 7px 8px 0;
+}
+.research-aside{border:1px solid var(--line);border-radius:8px;background:#fff;padding:16px 14px;margin-top:14px}.aside-heading{font-size:8px}.aside-info{display:flex;gap:9px;margin:14px 0}.aside-icon{width:27px;height:27px;border-radius:6px;background:#f1effa;color:#7374a7;display:grid;place-items:center}.aside-info b,.how-list b{font-size:10px;font-weight:600}.aside-info p,.how-list p{font-size:9px;color:#9996a4;line-height:1.5;margin-top:3px}.aside-rule{height:1px;background:#f0eff4;margin:15px 0}.how-list{list-style:none;margin-top:14px}.how-list li{display:flex;gap:9px;margin-bottom:14px}.how-list li>span{height:19px;width:19px;flex-shrink:0;border-radius:50%;background:#f1effa;color:#6d70a5;display:grid;place-items:center;font-size:9px}
+.compare-selectors{padding:17px;display:grid;grid-template-columns:1fr 30px 1fr auto;align-items:end;gap:14px}.select-block label{display:block;font-size:8px;letter-spacing:.7px;color:#9693a3;font-weight:700;margin-bottom:8px}.select-block select{width:100%;height:36px;border:1px solid #e7e5ee;border-radius:5px;background:#fff;color:#5e5c6a;padding:0 10px;font-size:10px}.compare-symbol{text-align:center;color:#9996a6;padding-bottom:10px;font-size:16px}.compare-button{height:36px}
+.comparison-output{margin-top:19px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.comparison-empty{text-align:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:55px 20px}.compare-empty-icon{display:grid;place-items:center;margin:0 auto 12px;width:35px;height:35px;border-radius:9px;background:#f0effa;color:#7475a9;font-size:20px}.comparison-empty h3{font:700 13px "Manrope"}.comparison-empty p{font-size:10px;color:#9996a4;margin-top:6px}
+.graph-toolbar{display:flex;align-items:center;justify-content:space-between;padding:0 2px 11px;font-size:9px;color:#9693a2}.legend-node{display:inline-block;width:7px;height:7px;background:#7488cf;border-radius:50%;margin-right:5px}.legend-line{display:inline-block;width:17px;height:1px;background:#c9c9dc;margin:0 6px 3px 12px}#graph-status{font-size:9px}
+.graph-surface {
+    padding: 12px;
+    border-radius: 12px;
+}
+
+#knowledge-graph {
+    height: 680px;
+    width: 100%;
+    position: relative;
+    background-color: #fff;
+    border-radius: 9px;
+    border: 1px solid #eeedf5;
+    background-image: radial-gradient(
+        #e9e8f1 0.8px,
+        transparent 0.8px
+    );
+    background-size: 20px 20px;
+}.graph-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#8f8ca0;pointer-events:none}.graph-empty span {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #f0effa;
+    color: #7374a7;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 14px;
+}.graph-empty b {
+    font: 600 16px "Manrope", sans-serif;
+    color: #45445b;
+    margin-top: 5px;
+}
+
+.graph-empty p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #858493;
+    margin-top: 9px;
+    max-width: 340px;
+    text-align: center;
+}
+@media(max-width:1000px){.main-content{padding-left:26px;padding-right:26px}.research-layout{grid-template-columns:1fr}.research-aside{display:none}.compare-selectors{grid-template-columns:1fr 25px 1fr}.compare-button{grid-column:1/-1;justify-self:end}}
+@media(max-width:760px){.sidebar{width:65px;padding:18px 8px}.brand{padding:0 10px 25px}.brand>span:last-child,.workspace-label,.workspace-switch,.nav-label,.nav-item:not(.active){display:none}.sidebar nav{gap:7px}.nav-item{justify-content:center;padding:0;font-size:0}.nav-icon{font-size:18px}.sidebar-bottom .profile{justify-content:center}.profile>div:not(.profile-avatar),.profile-menu,.settings-item{display:none}.main-content{margin-left:65px;width:calc(100% - 65px);max-width:none;padding:0 17px 35px}.topbar{margin-bottom:25px}.system-indicator{display:none}.welcome-row,.page-intro{align-items:flex-start;flex-direction:column}.overview-strip{gap:12px;padding:13px}.stat-divider{margin:0 5px}.overview-stat{gap:7px}.overview-stat small{font-size:8px}.dashboard-lower{grid-template-columns:1fr}.table-head{display:none}.document-item,#document-list .document-item{grid-template-columns:minmax(0,1fr) 50px 50px;padding:10px}.document-item>:nth-child(4),.document-item>:nth-child(5){display:none}.compare-selectors{grid-template-columns:1fr}.compare-symbol{display:none}.search-field{width:150px}}
+@media(max-width:430px){h1{font-size:22px}.overview-strip{align-items:flex-start;flex-direction:column}.stat-divider{height:1px;width:100%}.top-actions{gap:10px}.compare-selectors{padding:13px}.library-toolbar{align-items:flex-start;gap:10px;flex-direction:column}.search-field{width:100%}}
+/* KNOWLEDGE GRAPH DETAILS */
+
+.graph-details {
+    margin-top: 14px;
+    padding: 20px;
+    min-height: 90px;
+}
+
+.graph-details-empty {
+    font-size: 11px;
+    color: #9693a2;
+    text-align: center;
+    padding: 15px 0;
+}
+
+.graph-detail-title {
+    font: 600 13px "Manrope";
+    color: #555365;
+    margin-bottom: 12px;
+}
+
+.graph-detail-item {
+    padding: 12px 0;
+    border-top: 1px solid #efedf4;
+    font-size: 11px;
+    color: #777487;
+    line-height: 1.7;
+}
+
+.graph-detail-item strong {
+    color: #555365;
+    font-weight: 600;
+}
+
+.graph-detail-source {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: #9693a2;
+}
+/* GRAPH LOADING OVERLAY */
+
+.graph-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    text-align: center;
+    padding: 30px;
+}
+
+.graph-spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #e9eafa;
+    border-top-color: #7488cf;
+    border-radius: 50%;
+    animation: graphSpin 0.9s linear infinite;
+}
+
+.graph-loading strong {
+    font: 600 17px "Manrope";
+    color: #555365;
+}
+
+.graph-loading span {
+    max-width: 340px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #9693a2;
+}
+
+@keyframes graphSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Graph search and actions */
+
+.graph-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.graph-actions input {
+    height: 38px;
+    min-width: 220px;
+    padding: 0 12px;
+    border: 1px solid #e8e6ef;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 12px;
+    outline: none;
+}
+
+.graph-actions input:focus {
+    border-color: #9ba9dc;
+    box-shadow: 0 0 0 3px rgba(82, 111, 196, 0.08);
+}
+
+.graph-actions button {
+    height: 38px;
+    padding: 0 15px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.graph-search {
+    width: 210px;
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid #e8e6f0;
+    border-radius: 7px;
+    background: #fff;
+    color: #555365;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.graph-search:focus {
+    border-color: #9ba9df;
+    box-shadow: 0 0 0 3px rgba(116, 136, 207, 0.1);
+}
+
+.graph-search::placeholder {
+    color: #aaa7b5;
+}
+
+@media (max-width: 700px) {
+    .graph-actions {
+        width: 100%;
+    }
+
+    .graph-search {
+        width: 100%;
+    }
+}
+/* ==========================================
+   RESEARCH ANSWER FORMATTING
+========================================== */
+
+.answer-content {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    line-height: 1.85;
+    color: #555365;
+    overflow-wrap: anywhere;
+}
+
+.answer-content h1,
+.answer-content h2,
+.answer-content h3,
+.answer-content h4 {
+    font-family: "Manrope", sans-serif;
+    color: #45445a;
+    line-height: 1.5;
+    margin: 22px 0 10px;
+}
+
+.answer-content h1 {
+    font-size: 20px;
+}
+
+.answer-content h2 {
+    font-size: 17px;
+}
+
+.answer-content h3 {
+    font-size: 15px;
+}
+
+.answer-content p {
+    margin: 10px 0;
+}
+
+.answer-content strong {
+    color: #45445a;
+    font-weight: 700;
+}
+
+.answer-content ul,
+.answer-content ol {
+    padding-left: 24px;
+    margin: 10px 0;
+}
+
+.answer-content li {
+    margin-bottom: 6px;
+}
+
+.answer-content blockquote {
+    margin: 14px 0;
+    padding: 10px 16px;
+    border-left: 3px solid #9ba9df;
+    background: #f7f7fc;
+    color: #777487;
+}
+
+.answer-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 12px;
+    display: block;
+    overflow-x: auto;
+}
+
+.answer-content th,
+.answer-content td {
+    padding: 11px 13px;
+    border: 1px solid #eceaf3;
+    text-align: left;
+    vertical-align: top;
+}
+
+.answer-content th {
+    background: #f5f5fb;
+    color: #555365;
+    font-weight: 700;
+}
+
+.answer-content tr:nth-child(even) {
+    background: #fafaff;
+}
+
+.answer-content code {
+    background: #f1f0f8;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.answer-content pre {
+    background: #f7f7fb;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 11px;
+}
+
+.answer-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.answer-content hr {
+    border: 0;
+    border-top: 1px solid #eceaf3;
+    margin: 20px 0;
+}
+
+/* ==========================================
+   TECHINTEL — FINAL UI REFINEMENT
+   Global layout and visual foundation
+========================================== */
+
+:root {
+    --ink: #292a35;
+    --muted: #858493;
+    --line: #eeedf3;
+    --canvas: #faf9fd;
+    --paper: #ffffff;
+    --blue: #526fc4;
+}
+
+/* Overall page spacing */
+
+body {
+    background: #faf9fd;
+    font-size: 13px;
+}
+
+.main-content {
+    padding-left: 48px;
+    padding-right: 48px;
+}
+
+.page {
+    max-width: 1240px;
+}
+
+/* Sidebar refinement */
+
+.sidebar {
+    background: #f7f5fc;
+    padding: 29px 17px 18px;
+}
+
+.brand {
+    padding-bottom: 34px;
+}
+
+.nav-item {
+    height: 39px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.nav-item.active {
+    background: #eae9f8;
+}
+
+/* Header */
+
+.topbar {
+    height: 65px;
+    margin-bottom: 43px;
+}
+
+.breadcrumbs {
+    font-size: 12px;
+}
+
+/* Page headings */
+
+h1 {
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.subheading {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 9px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+/* Cards and surfaces */
+
+.surface {
+    border-radius: 10px;
+    border-color: #eeedf3;
+}
+
+.overview-strip {
+    border-radius: 10px;
+    padding: 20px 23px;
+    min-height: 88px;
+    margin-bottom: 39px;
+}
+
+.stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+}
+
+.overview-stat strong {
+    font-size: 15px;
+}
+
+.overview-stat small {
+    font-size: 11px;
+}
+
+/* Section spacing */
+
+.section-heading,
+.library-toolbar {
+    margin-bottom: 17px;
+}
+
+h2 {
+    font-size: 16px;
+}
+
+.section-heading p,
+.library-toolbar p {
+    font-size: 11px;
+}
+
+/* Tables */
+
+.table-head {
+    height: 43px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.document-item {
+    min-height: 65px;
+    padding: 12px 20px;
+}
+
+.doc-name strong {
+    font-size: 12px;
+}
+
+.doc-name small,
+.doc-meta {
+    font-size: 10px;
+}
+
+/* Dashboard panels */
+
+.dashboard-lower {
+    gap: 19px;
+    margin-top: 21px;
+}
+
+.activity-panel,
+.note-panel {
+    padding: 22px;
+    border-radius: 10px;
+}
+
+.tool-row {
+    padding: 14px 0;
+}
+
+.tool-row b {
+    font-size: 11px;
+}
+
+.note-panel h3 {
+    font-size: 18px;
+}
+
+/* Page transitions */
+
+.page.active {
+    animation: pageReveal 0.22s ease-out;
+}
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive spacing */
+
+@media (max-width: 1000px) {
+    .main-content {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .topbar {
+        margin-bottom: 32px;
+    }
+}
+
+@media (max-width: 760px) {
+    .main-content {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .topbar {
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+/* ==========================================
+   RESEARCH ASSISTANT — ANSWER REFINEMENT
+========================================== */
+
+.answer-area {
+    padding: 26px;
+}
+
+.answer-area > h3 {
+    font-size: 14px;
+    font-weight: 650;
+    margin: 26px 0 13px;
+    color: var(--ink);
+}
+
+.answer-area > h3:first-child {
+    margin-top: 0;
+}
+
+.answer-content {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #454553;
+    padding: 20px 22px;
+    background: #fbfaff;
+    border: 1px solid #eeedf5;
+    border-radius: 10px;
+}
+
+.answer-content h1,
+.answer-content h2,
+.answer-content h3 {
+    font-size: 15px;
+    margin: 20px 0 10px;
+    letter-spacing: -0.2px;
+}
+
+.answer-content p {
+    margin: 10px 0;
+}
+
+.answer-content ul,
+.answer-content ol {
+    padding-left: 22px;
+    margin: 12px 0;
+}
+
+.answer-content li {
+    margin: 7px 0;
+}
+
+.answer-content strong {
+    color: #30334a;
+}
+
+.answer-content blockquote {
+    border-left: 3px solid #8798d4;
+    padding: 10px 15px;
+    margin: 14px 0;
+    background: #f3f2fb;
+    border-radius: 0 7px 7px 0;
+}
+
+.answer-content pre {
+    overflow-x: auto;
+    padding: 14px;
+    background: #f0eff6;
+    border-radius: 8px;
+}
+
+.answer-area .document-item {
+    background: #fff;
+    border: 1px solid #eeedf3;
+    border-radius: 9px;
+    padding: 15px 17px;
+    margin: 10px 0;
+}
+
+.answer-area .document-item:hover {
+    border-color: #d8d7eb;
+}
+
+.answer-area .document-item p {
+    line-height: 1.7;
+    font-size: 12px;
+}
+/* ==========================================
+   COMPARISON REPORT — CLEAN LAYOUT
+========================================== */
+
+.comparison-output {
+    width: 100%;
+    margin-top: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.comparison-result-card {
+    width: 100%;
+    padding: 18px 22px;
+    margin: 0;
+}
+
+.comparison-title {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 8px 0 12px;
+}
+
+.comparison-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    margin: 0;
+}
+
+.comparison-section {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 9px 13px;
+    margin: 0;
+    background: #fbfaff;
+    border: 1px solid #eeedf5;
+    border-radius: 7px;
+}
+
+.comparison-section h3 {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0 0 5px;
+}
+
+.comparison-section p {
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 0;
+    white-space: normal;
+}
+
+.comparison-list {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.comparison-list li {
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 0 0 3px;
+}
+
+.comparison-section pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .comparison-result-card {
+        padding: 13px;
+    }
+
+    .comparison-section {
+        padding: 9px 11px;
+    }
+}
